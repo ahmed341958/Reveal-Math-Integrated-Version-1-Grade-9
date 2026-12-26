@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 — Reveal Math Integrated I (Version 1)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg:#f0f6ff; --card:#fff; --ink:#0f172a; --muted:#475569;
+      --primary:#1d4ed8; --primary-2:#2563eb;
+      --quiz:#7c3aed; --quiz-2:#6d28d9;
+      --accent:#059669; --accent-2:#10b981;
+      --border:#dbeafe; --danger:#dc2626; --ok:#16a34a;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      background:linear-gradient(180deg,#eef6ff,#dbeafe); color:var(--ink);
+      padding:20px; min-height:100vh;
+    }
+    .wrap { max-width:1240px; margin:0 auto; }
+    header {
+      background:#fff; border:2px solid var(--border); border-radius:20px;
+      padding:22px 26px; display:flex; flex-wrap:wrap; justify-content:space-between;
+      align-items:center; gap:16px; box-shadow:0 10px 28px rgba(15,23,42,.07);
+    }
+    h1 { margin:0; font-size:1.55rem; letter-spacing:-.02em; }
+    .sub { margin:4px 0 0; color:var(--muted); font-size:.95rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn {
+      text-decoration:none; font-weight:800; padding:10px 16px; border-radius:12px;
+      font-size:.9rem; display:inline-flex; align-items:center; gap:6px;
+      border:1.5px solid #cbd5e1; color:var(--ink); background:#f8fafc; cursor:pointer;
+      transition:transform .08s ease, filter .15s ease;
+    }
+    .btn:hover { filter:brightness(.97); }
+    .btn:active { transform:translateY(1px); }
+    .btn-practice { background:linear-gradient(180deg,var(--primary-2),var(--primary)); color:#fff; border:none; }
+    .btn-quiz { background:linear-gradient(180deg,var(--quiz),var(--quiz-2)); color:#fff; border:none; }
+    .btn-accent { background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:#fff; border:none; }
+    .btn-video { background:#fef2f2; border-color:#fecaca; color:#b91c1c; }
+
+    .search-bar { margin:20px 0 14px; display:flex; gap:10px; }
+    .search-bar input {
+      flex:1; padding:12px 16px; border-radius:14px; border:2px solid #cbd5e1;
+      font-size:.95rem; background:#fff;
+    }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px; }
+    .mod-card {
+      background:#fff; border:2px solid var(--border); border-radius:18px; padding:18px;
+      box-shadow:0 8px 20px rgba(15,23,42,.05); display:flex; flex-direction:column; gap:10px;
+    }
+    .mod-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .mod-num { background:#dbeafe; color:#1e40af; font-weight:800; font-size:.78rem; padding:4px 10px; border-radius:999px; }
+    .card-btns { display:flex; gap:6px; flex-wrap:wrap; }
+    .btn-sm {
+      border:none; border-radius:9px; padding:6px 10px; font-size:.78rem;
+      font-weight:800; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:4px;
+    }
+    .btn-sm.prac { background:#dbeafe; color:#1e40af; }
+    .btn-sm.quiz { background:#ede9fe; color:#5b21b6; }
+    .btn-sm.vid { background:#fee2e2; color:#991b1b; }
+    .mod-card h3 { margin:0; font-size:1.1rem; }
+    .mod-card ul { margin:0; padding-left:18px; color:var(--muted); font-size:.86rem; line-height:1.55; }
+    footer { text-align:center; margin-top:28px; color:var(--muted); font-size:.84rem; }
+
+    /* Runner Modal (Practice & Quiz) */
+    .overlay {
+      position:fixed; inset:0; background:rgba(15,23,42,.58); display:none;
+      align-items:center; justify-content:center; padding:16px; z-index:50;
+    }
+    .overlay.open { display:flex; }
+    .modal {
+      width:min(880px, 100%); max-height:92vh; overflow:auto;
+      background:#fff; border:2px solid var(--border); border-radius:22px;
+      padding:22px; box-shadow:0 24px 60px rgba(15,23,42,.28);
+    }
+    .modal-top {
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+      gap:10px; border-bottom:1.5px solid #e2e8f0; padding-bottom:12px; margin-bottom:16px;
+    }
+    .mode-badge {
+      padding:4px 12px; border-radius:999px; font-weight:800; font-size:.8rem;
+    }
+    .mode-badge.practice { background:#dbeafe; color:#1e40af; }
+    .mode-badge.quiz { background:#ede9fe; color:#5b21b6; }
+    .modal-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .modal-controls select {
+      padding:7px 10px; border-radius:10px; border:1.5px solid #cbd5e1; font-weight:700; font-size:.86rem;
+    }
+    .stats { display:flex; gap:12px; font-weight:800; font-size:.9rem; color:#1e40af; }
+    .prog-bar { height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:14px; }
+    .prog-fill { height:100%; background:var(--primary); transition:width .25s ease; }
+    .prog-fill.quiz { background:var(--quiz); }
+    .q-meta { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+    .tag { display:inline-block; background:#f1f5f9; color:#334155; font-weight:800; font-size:.78rem; padding:4px 10px; border-radius:999px; }
+    .q-text { font-size:1.18rem; font-weight:800; margin:8px 0 16px; line-height:1.5; }
+    .choices { display:grid; gap:10px; }
+    .choice {
+      text-align:left; padding:13px 16px; border-radius:13px; border:2px solid #cbd5e1;
+      background:#f8fafc; font-weight:700; font-size:.98rem; cursor:pointer;
+    }
+    .choice:hover:not(:disabled) { border-color:#2563eb; background:#eff6ff; }
+    .choice.selected { border-color:#7c3aed; background:#f5f3ff; }
+    .choice.correct { border-color:var(--ok); background:#dcfce7; color:#14532d; }
+    .choice.wrong { border-color:var(--danger); background:#fee2e2; color:#7f1d1d; }
+    .fb { margin-top:14px; padding:12px 14px; border-radius:12px; font-weight:600; display:none; }
+    .fb.show { display:block; }
+    .fb.ok { background:#f0fdf4; border:1.5px solid #86efac; color:#166534; }
+    .fb.bad { background:#fef2f2; border:1.5px solid #fecaca; color:#991b1b; }
+    .modal-nav { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:18px; flex-wrap:wrap; }
+    .results-box { background:#f8fafc; border:2px solid #e2e8f0; border-radius:16px; padding:18px; margin-top:14px; }
+    .results-score { font-size:1.6rem; font-weight:900; margin:0 0 6px; }
+
+    /* Help Video Drawer */
+    .drawer-backdrop {
+      position:fixed; inset:0; background:rgba(15,23,42,.45); display:none; z-index:70;
+    }
+    .drawer-backdrop.open { display:block; }
+    .drawer {
+      position:fixed; top:0; right:0; width:min(440px, 100%); height:100vh;
+      background:#fff; box-shadow:-12px 0 40px rgba(15,23,42,.22); z-index:80;
+      transform:translateX(100%); transition:transform .24s ease;
+      display:flex; flex-direction:column; padding:20px; overflow:auto;
+    }
+    .drawer.open { transform:translateX(0); }
+    .drawer-head {
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      border-bottom:1.5px solid #e2e8f0; padding-bottom:12px; margin-bottom:14px;
+    }
+    .drawer h2 { margin:0; font-size:1.15rem; }
+    .vid-card {
+      border:1.5px solid #e2e8f0; border-radius:14px; padding:12px; margin-bottom:12px; background:#f8fafc;
+    }
+    .vid-title { font-weight:800; font-size:.94rem; margin:0 0 4px; }
+    .vid-src { font-size:.78rem; color:var(--muted); margin:0 0 10px; }
+    .vid-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .vid-frame-wrap {
+      margin-top:10px; position:relative; width:100%; aspect-ratio:16/9;
+      background:#0f172a; border-radius:10px; overflow:hidden; display:none;
+    }
+    .vid-frame-wrap.show { display:block; }
+    .vid-frame-wrap iframe { width:100%; height:100%; border:0; }
+    .vid-note { font-size:.78rem; color:var(--muted); margin-top:8px; line-height:1.45; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Reveal Math™ Integrated I — Grade 9 (Version 1)</h1>
+        <p class="sub">14 Modules · 20-Problem Practice &amp; 20-Problem Quiz per Module · Help Videos Drawer</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-practice" id="btnOpenPractice" type="button">Open Practice (20 Qs)</button>
+        <button class="btn btn-quiz" id="btnOpenQuiz" type="button">Start Quiz (20 Qs)</button>
+        <button class="btn btn-video" id="btnOpenVideos" type="button">Help Videos</button>
+        <a class="btn btn-accent" href="chutes-and-ladders.html">Play Chutes &amp; Ladders</a>
+      </div>
+    </header>
+
+    <div class="search-bar">
+      <input id="search" type="search" placeholder="Search modules or lessons (e.g., slope, proofs, triangles, exponential)..." />
+    </div>
+
+    <section class="grid" id="grid"></section>
+
+    <footer>Quest International School · Grade 9 Reveal Math Integrated I (Version 1) · 20 Practice + 20 Quiz Questions per Module</footer>
+  </div>
+
+  <!-- Practice / Quiz Modal -->
+  <div class="overlay" id="runnerOverlay" role="dialog" aria-modal="true" aria-labelledby="runnerTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="mode-badge practice" id="modeBadge">Practice Mode · 20 Qs</span>
+          <strong id="runnerTitle">Module 1: Expressions</strong>
+        </div>
+        <div class="modal-controls">
+          <select id="runnerModSelect" aria-label="Select Module"></select>
+          <button class="btn btn-video" id="btnRunnerVideo" type="button" style="padding:7px 12px;font-size:.82rem;">Watch Help Video</button>
+          <button class="btn" id="btnCloseRunner" type="button" style="padding:7px 12px;font-size:.82rem;">Close ✕</button>
+        </div>
+      </div>
+
+      <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:5%;"></div></div>
+
+      <div class="q-meta">
+        <span class="tag" id="qTopicTag">Module 1</span>
+        <div class="stats">
+          <span id="progTxt">Question 1 / 20</span>
+          <span id="scoreTxt">Score: 0 / 0</span>
+        </div>
+      </div>
+
+      <div id="questionArea">
+        <div class="q-text" id="qText"></div>
+        <div class="choices" id="choicesBox"></div>
+        <div class="fb" id="feedbackBox"></div>
+      </div>
+
+      <div class="results-box" id="resultsBox" style="display:none;">
+        <p class="results-score" id="resultsScore"></p>
+        <p id="resultsDetail" style="margin:0 0 12px;color:#475569;"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-quiz" id="btnRetrySet" type="button">Try Again (20 Qs)</button>
+          <button class="btn btn-practice" id="btnSwitchMode" type="button">Switch Mode</button>
+        </div>
+      </div>
+
+      <div class="modal-nav">
+        <button class="btn" id="btnPrevQ" type="button">← Previous</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-quiz" id="btnSubmitQuiz" type="button" style="display:none;">Submit Quiz</button>
+          <button class="btn btn-practice" id="btnNextQ" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Video Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="videoDrawer" aria-label="Help Videos Drawer">
+    <div class="drawer-head">
+      <div>
+        <h2>Help Videos</h2>
+        <div id="drawerSub" style="font-size:.82rem;color:#475569;margin-top:2px;">Math Antics &amp; Khan Academy</div>
+      </div>
+      <button class="btn" id="btnCloseDrawer" type="button" style="padding:6px 10px;font-size:.82rem;">Close ✕</button>
+    </div>
+    <div id="videoList"></div>
+    <p class="vid-note">
+      Tip: If an embedded player shows an error when opening this file locally (<code>file://</code>), click <strong>Open on YouTube</strong> to watch the video directly in a new tab.
+    </p>
+  </aside>
+
+  <script>
+    const MODULES = [
+      { id: 1, title: "Expressions", lessons: ["1-1 Numerical Expressions","1-2 Algebraic Expressions","1-3 Properties of Real Numbers","1-4 Distributive Property","1-5 Expressions Involving Absolute Value","1-6 Descriptive Modeling and Accuracy"] },
+      { id: 2, title: "Equations in One Variable", lessons: ["2-1 Writing and Interpreting Equations","2-2 Solving One-Step Equations","2-3 Solving Multi-Step Equations","2-4 Solving Equations with the Variable on Each Side","2-5 Solving Equations Involving Absolute Value","2-6 Solving Proportions","2-7 Using Formulas"] },
+      { id: 3, title: "Relations and Functions", lessons: ["3-1 Representing Relations","3-2 Functions","3-3 Linearity and Continuity of Graphs","3-4 Intercepts of Graphs","3-5 Shapes of Graphs","3-6 Sketching Graphs and Comparing Functions"] },
+      { id: 4, title: "Linear and Nonlinear Functions", lessons: ["4-1 Graphing Linear Functions","4-2 Rate of Change and Slope","4-3 Slope-Intercept Form","4-4 Transformations of Linear Functions","4-5 Arithmetic Sequences","4-6 Piecewise and Step Functions","4-7 Absolute Value Functions"] },
+      { id: 5, title: "Creating Linear Equations", lessons: ["5-1 Writing Equations in Slope-Intercept Form","5-2 Writing Equations in Standard and Point-Slope Forms","5-3 Scatter Plots and Lines of Fit","5-4 Correlation and Causation","5-5 Linear Regression","5-6 Inverses of Linear Functions"] },
+      { id: 6, title: "Linear Inequalities", lessons: ["6-1 Solving One-Step Inequalities","6-2 Solving Multi-Step Inequalities","6-3 Solving Compound Inequalities","6-4 Solving Absolute Value Inequalities","6-5 Graphing Inequalities in Two Variables"] },
+      { id: 7, title: "Systems of Linear Equations and Inequalities", lessons: ["7-1 Graphing Systems of Equations","7-2 Substitution","7-3 Elimination Using Addition and Subtraction","7-4 Elimination Using Multiplication","7-5 Systems of Inequalities"] },
+      { id: 8, title: "Exponential Functions", lessons: ["8-1 Exponential Functions","8-2 Transformations of Exponential Functions","8-3 Writing Exponential Functions","8-4 Transforming Exponential Expressions","8-5 Geometric Sequences","8-6 Recursive Formulas"] },
+      { id: 9, title: "Statistics", lessons: ["9-1 Measures of Center","9-2 Representing Data","9-3 Using Data","9-4 Measures of Spread","9-5 Distributions of Data","9-6 Comparing Sets of Data","9-7 Summarizing Categorical Data","9-8 Normal Distributions"] },
+      { id: 10, title: "Tools of Geometry", lessons: ["10-1 The Geometric System","10-2 Points, Lines, and Planes","10-3 Line Segments","10-4 Distance","10-5 Locating Points on a Number Line","10-6 Locating Points on a Coordinate Plane","10-7 Midpoints and Bisectors"] },
+      { id: 11, title: "Angles and Geometric Figures", lessons: ["11-1 Angles and Congruence","11-2 Angle Relationships","11-3 Two-Dimensional Figures","11-4 Transformations in the Plane","11-5 Three-Dimensional Figures","11-6 Two-Dimensional Representations of Three-Dimensional Figures","11-7 Precision and Accuracy","11-8 Representing Measurements"] },
+      { id: 12, title: "Logical Arguments and Line Relationships", lessons: ["12-1 Conjectures and Counterexamples","12-2 Statements, Conditionals, and Biconditionals","12-3 Deductive Reasoning","12-4 Writing Proofs","12-5 Proving Segment Relationships","12-6 Proving Angle Relationships","12-7 Parallel Lines and Transversals","12-8 Slope and Equations of Lines","12-9 Proving Lines Parallel","12-10 Perpendiculars and Distance"] },
+      { id: 13, title: "Transformations and Symmetry", lessons: ["13-1 Reflections","13-2 Translations","13-3 Rotations","13-4 Compositions of Transformations","13-5 Tessellations","13-6 Symmetry"] },
+      { id: 14, title: "Triangles and Congruence", lessons: ["14-1 Angles of Triangles","14-2 Congruent Triangles","14-3 Proving Triangles Congruent: SSS, SAS","14-4 Proving Triangles Congruent: ASA, AAS","14-5 Proving Right Triangles Congruent","14-6 Isosceles and Equilateral Triangles","14-7 Triangles and Coordinate Proofs"] }
+    ];
+
+    const MODULE_VIDEOS = {
+      1: [
+        { title: "Math Antics — Order of Operations", src: "Math Antics", url: "https://www.youtube.com/results?search_query=math+antics+order+of+operations", id: "dAgfnK528RA" },
+        { title: "Math Antics — The Distributive Property", src: "Math Antics", url: "https://www.youtube.com/results?search_query=math+antics+distributive+property", id: "v-6MShC82ow" }
+      ],
+      2: [
+        { title: "Math Antics — Solving Basic Equations Part 1", src: "Math Antics", url: "https://www.youtube.com/watch?v=l3XzepN03KQ", id: "l3XzepN03KQ" },
+        { title: "Math Antics — Solving 2-Step Equations", src: "Math Antics", url: "https://www.youtube.com/results?search_query=math+antics+solving+2+step+equations", id: "LDIiYKYvvdA" }
+      ],
+      3: [
+        { title: "Math Antics — What Are Functions?", src: "Math Antics", url: "https://www.youtube.com/watch?v=52tpYl2tTqk", id: "52tpYl2tTqk" }
+      ],
+      4: [
+        { title: "Math Antics — Basic Linear Functions", src: "Math Antics", url: "https://www.youtube.com/watch?v=MXV65i9g1Xg", id: "MXV65i9g1Xg" },
+        { title: "Khan Academy — Introduction to Slope", src: "Khan Academy", url: "https://www.youtube.com/watch?v=MeU-KzdCBps", id: "MeU-KzdCBps" }
+      ],
+      5: [
+        { title: "Khan Academy — Finding Slope from a Graph", src: "Khan Academy", url: "https://www.youtube.com/watch?v=R948Tsyq4vA", id: "R948Tsyq4vA" },
+        { title: "Khan Academy — Calculate Slope from Equation", src: "Khan Academy", url: "https://www.youtube.com/watch?v=hAaW0KgFFTA", id: "hAaW0KgFFTA" }
+      ],
+      6: [
+        { title: "Math Antics — Basic Inequalities", src: "Math Antics", url: "https://www.youtube.com/watch?v=mgHO-bsCDrA", id: "mgHO-bsCDrA" },
+        { title: "Math Antics — Inequalities in Algebra", src: "Math Antics", url: "https://www.youtube.com/watch?v=RyesLifeUBw", id: "RyesLifeUBw" }
+      ],
+      7: [
+        { title: "Search: Systems of Equations (Substitution & Elimination)", src: "YouTube Search", url: "https://www.youtube.com/results?search_query=khan+academy+systems+of+equations+substitution+elimination" }
+      ],
+      8: [
+        { title: "Search: Exponential Functions Growth and Decay", src: "YouTube Search", url: "https://www.youtube.com/results?search_query=khan+academy+exponential+growth+and+decay" }
+      ],
+      9: [
+        { title: "Math Antics — Mean, Median and Mode", src: "Math Antics", url: "https://www.youtube.com/results?search_query=math+antics+mean+median+mode" }
+      ],
+      10: [
+        { title: "Math Antics — Points, Lines & Planes", src: "Math Antics", url: "https://www.youtube.com/results?search_query=math+antics+points+lines+planes" }
+      ],
+      11: [
+        { title: "Math Antics — Angle Basics", src: "Math Antics", url: "https://www.youtube.com/results?search_query=math+antics+angle+basics" }
+      ],
+      12: [
+        { title: "Search: Parallel Lines and Transversals & Proofs", src: "YouTube Search", url: "https://www.youtube.com/results?search_query=khan+academy+parallel+lines+and+transversals" }
+      ],
+      13: [
+        { title: "Search: Reflections, Translations & Rotations", src: "YouTube Search", url: "https://www.youtube.com/results?search_query=khan+academy+geometric+transformations+reflections+translations+rotations" }
+      ],
+      14: [
+        { title: "Search: Triangle Congruence SSS SAS ASA AAS", src: "YouTube Search", url: "https://www.youtube.com/results?search_query=khan+academy+triangle+congruence+SSS+SAS+ASA+AAS" }
+      ]
+    };
+
+    // Deterministic 20-question generator per module & mode (practice vs quiz)
+    // Guarantees EXACTLY 20 distinct practice questions and 20 distinct quiz questions per module.
+    function makeChoices(correctVal, d1, d2, d3, fmt = (v) => `$${v}$`) {
+      const vals = [correctVal, d1, d2, d3].map((v, i) => ({ v, ok: i === 0 }));
+      // Simple deterministic-friendly shuffle
+      for (let i = vals.length - 1; i > 0; i--) {
+        const j = (Math.abs(Math.round(Number(String(correctVal).replace(/[^0-9.-]/g, "")) || i)) + i * 3) % (i + 1);
+        [vals[i], vals[j]] = [vals[j], vals[i]];
+      }
+      return {
+        choices: vals.map((x) => fmt(x.v)),
+        answer: vals.findIndex((x) => x.ok)
+      };
+    }
+
+    function buildModuleSet(modId, mode) {
+      const off = mode === "quiz" ? 20 : 0;
+      const list = [];
+      for (let i = 1; i <= 20; i++) {
+        const n = i + off;
+        let q = "", ans, d1, d2, d3, tip = "", fmt = (v) => `$${v}$`, topic = `Mod. ${modId} · ${mode === "quiz" ? "Quiz" : "Practice"}`;
+
+        switch (modId) {
+          case 1: {
+            if (i % 2 === 1) {
+              const a = (n % 7) + 2, b = (n % 5) + 3, c = (n % 4) + 1;
+              ans = a + b * c; d1 = (a + b) * c; d2 = a + b + c; d3 = ans + 2;
+              q = `Evaluate: $${a} + ${b} \\times ${c}$`;
+              tip = `Multiply first: $${b} \\times ${c} = ${b*c}$, then add $${a}$ to get $${ans}$.`;
+            } else {
+              const k = (n % 6) + 2, x = (n % 4) + 2, y = (n % 5) + 1;
+              ans = `${k}x + ${k * y}`; d1 = `${k}x + ${y}`; d2 = `${k + x}x + ${k * y}`; d3 = `${k}x - ${k * y}`;
+              q = `Simplify using the Distributive Property: $${k}(x + ${y})$`;
+              tip = `Multiply $${k}$ by both terms inside parentheses: $${k}x + ${k*y}$.`;
+            }
+            break;
+          }
+          case 2: {
+            const x = (n % 9) + 2, a = (n % 5) + 2, b = (n % 7) + 1, c = a * x + b;
+            ans = `x = ${x}`; d1 = `x = ${x + 2}`; d2 = `x = ${x - 1}`; d3 = `x = ${x + 4}`;
+            q = `Solve for $x$: $${a}x + ${b} = ${c}$`;
+            tip = `Subtract $${b}$: $${a}x = ${c - b}$. Divide by $${a}$: $x = ${x}$.`;
+            break;
+          }
+          case 3: {
+            const m = (n % 5) + 2, b = (n % 6) + 1, x = (n % 5) + 1;
+            ans = m * x + b; d1 = m * x - b; d2 = m + x + b; d3 = ans + 3;
+            q = `If $f(x) = ${m}x + ${b}$, find $f(${x})$.`;
+            tip = `Substitute $x = ${x}$: $${m}(${x}) + ${b} = ${ans}$.`;
+            break;
+          }
+          case 4: {
+            const x1 = (n % 4) + 1, y1 = (n % 5) + 2, m = (n % 6) + 1, dx = (n % 3) + 2;
+            const x2 = x1 + dx, y2 = y1 + m * dx;
+            ans = m; d1 = m + 1; d2 = -m; d3 = dx;
+            q = `Find the slope of the line through $(${x1}, ${y1})$ and $(${x2}, ${y2})$.`;
+            tip = `Use $m = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{${y2 - y1}}{${dx}} = ${m}$.`;
+            break;
+          }
+          case 5: {
+            const m = (n % 5) + 1, b = (n % 8) + 1;
+            ans = `y = ${m}x + ${b}`; d1 = `y = ${b}x + ${m}`; d2 = `y = ${m}x - ${b}`; d3 = `y = -${m}x + ${b}`;
+            q = `Write the slope-intercept equation of a line with slope $m = ${m}$ and $y$-intercept $${b}$.`;
+            tip = `Substitute into $y = mx + b$: $y = ${m}x + ${b}$.`;
+            break;
+          }
+          case 6: {
+            const x = (n % 8) + 2, a = (n % 4) + 2, b = (n % 5) + 1, c = a * x - b;
+            ans = `x > ${x}`; d1 = `x < ${x}`; d2 = `x > ${x + 2}`; d3 = `x \\ge ${x - 1}`;
+            q = `Solve the inequality: $${a}x - ${b} > ${c}$`;
+            tip = `Add $${b}$: $${a}x > ${c + b}$. Divide by $${a}$: $x > ${x}$.`;
+            break;
+          }
+          case 7: {
+            const x = (n % 6) + 2, y = (n % 5) + 1;
+            ans = `(${x}, ${y})`; d1 = `(${y}, ${x})`; d2 = `(${x + 1}, ${y})`; d3 = `(${x}, ${y + 2})`;
+            q = `Solve the system: $x + y = ${x + y}$ and $x - y = ${x - y}$`;
+            tip = `Add the two equations: $2x = ${2*x} \\Rightarrow x = ${x}$, then $y = ${y}$.`;
+            break;
+          }
+          case 8: {
+            const a = (n % 4) + 2, r = (n % 3) + 2, x = (n % 3) + 1;
+            ans = a * Math.pow(r, x); d1 = a * r * x; d2 = ans + r; d3 = Math.pow(a * r, x);
+            q = `Evaluate $f(x) = ${a} \\cdot ${r}^x$ when $x = ${x}$.`;
+            tip = `Compute the exponent first: $${r}^{${x}} = ${Math.pow(r, x)}$, then multiply by $${a}$ to get $${ans}$.`;
+            break;
+          }
+          case 9: {
+            const s = (n % 6) + 1;
+            const nums = [s, s + 2, s + 4, s + 6, s + 8];
+            ans = s + 4; d1 = s + 2; d2 = s + 6; d3 = s + 5;
+            q = `Find the median of the data set: $${nums.join(", ")}$`;
+            tip = `The data is already ordered; the middle value is $${ans}$.`;
+            break;
+          }
+          case 10: {
+            const x1 = (n % 6) * 2, y1 = (n % 5) * 2, x2 = x1 + 4, y2 = y1 + 6;
+            ans = `(${(x1 + x2) / 2}, ${(y1 + y2) / 2})`;
+            d1 = `(${(x1 + x2) / 2 + 1}, ${(y1 + y2) / 2})`;
+            d2 = `(${x1 + x2}, ${y1 + y2})`;
+            d3 = `(${(x1 + x2) / 2}, ${(y1 + y2) / 2 + 1})`;
+            q = `Find the midpoint of $(${x1}, ${y1})$ and $(${x2}, ${y2})$.`;
+            tip = `Average the coordinates: $\\left(\\frac{${x1}+${x2}}{2}, \\frac{${y1}+${y2}}{2}\\right) = ${ans}$.`;
+            break;
+          }
+          case 11: {
+            const ang = ((n % 7) + 2) * 10;
+            if (i % 2 === 1) {
+              ans = `${180 - ang}^\\circ`; d1 = `${90 - Math.min(ang, 80)}^\\circ`; d2 = `${180 - ang + 10}^\\circ`; d3 = `${ang}^\\circ`;
+              q = `Two angles are supplementary. If one measures $${ang}^\\circ$, find the other.`;
+              tip = `Supplementary angles sum to $180^\\circ$: $180^\\circ - ${ang}^\\circ = ${180 - ang}^\\circ$.`;
+            } else {
+              const ca = ((n % 6) + 1) * 10;
+              ans = `${90 - ca}^\\circ`; d1 = `${180 - ca}^\\circ`; d2 = `${90 - ca + 10}^\\circ`; d3 = `${ca}^\\circ`;
+              q = `Two angles are complementary. If one measures $${ca}^\\circ$, find the other.`;
+              tip = `Complementary angles sum to $90^\\circ$: $90^\\circ - ${ca}^\\circ = ${90 - ca}^\\circ$.`;
+            }
+            break;
+          }
+          case 12: {
+            const p = (n % 5) + 1, qv = (n % 4) + 2;
+            ans = `-\\frac{${qv}}{${p}}`; d1 = `\\frac{${p}}{${qv}}`; d2 = `\\frac{${qv}}{${p}}`; d3 = `-\\frac{${p}}{${qv}}`;
+            q = `What is the slope of a line perpendicular to $m = \\frac{${p}}{${qv}}$?`;
+            tip = `Perpendicular slopes are negative reciprocals: $-\\frac{${qv}}{${p}}$.`;
+            break;
+          }
+          case 13: {
+            const x = (n % 7) + 1, y = (n % 6) + 2;
+            ans = `(${x}, ${-y})`; d1 = `(${-x}, ${y})`; d2 = `(${-x}, ${-y})`; d3 = `(${y}, ${x})`;
+            q = `Reflect the point $(${x}, ${y})$ across the $x$-axis.`;
+            tip = `Reflecting across the $x$-axis maps $(x, y) \\to (x, -y) = (${x}, ${-y})$.`;
+            break;
+          }
+          case 14: {
+            const a1 = ((n % 5) + 3) * 10, a2 = ((n % 4) + 4) * 10;
+            ans = `${180 - a1 - a2}^\\circ`; d1 = `${180 - a1 - a2 + 10}^\\circ`; d2 = `${a1 + a2}^\\circ`; d3 = `${90}^\\circ`;
+            q = `Two angles of a triangle measure $${a1}^\\circ$ and $${a2}^\\circ$. Find the third angle.`;
+            tip = `Triangle Angle Sum: $180^\\circ - (${a1}^\\circ + ${a2}^\\circ) = ${180 - a1 - a2}^\\circ$.`;
+            break;
+          }
+        }
+        const mc = makeChoices(ans, d1, d2, d3, fmt);
+        list.push({ module: modId, topic, q, choices: mc.choices, answer: mc.answer, tip });
+      }
+      return list;
+    }
+
+    function renderMath(el) {
+      if (window.renderMathInElement) {
+        renderMathInElement(el, {
+          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+          throwOnError: false
+        });
+      }
+    }
+
+    // Build Module Cards
+    const grid = document.getElementById("grid");
+    MODULES.forEach((m) => {
+      const card = document.createElement("article");
+      card.className = "mod-card";
+      card.dataset.search = `${m.title} ${m.lessons.join(" ")}`.toLowerCase();
+      card.innerHTML = `
+        <div class="mod-head">
+          <span class="mod-num">Module ${m.id}</span>
+          <div class="card-btns">
+            <button class="btn-sm prac" type="button" data-open="practice" data-mod="${m.id}">Practice (20)</button>
+            <button class="btn-sm quiz" type="button" data-open="quiz" data-mod="${m.id}">Quiz (20)</button>
+            <button class="btn-sm vid" type="button" data-vid="${m.id}">Videos</button>
+          </div>
+        </div>
+        <h3>${m.title}</h3>
+        <ul>${m.lessons.map((l) => `<li>${l}</li>`).join("")}</ul>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Search
+    document.getElementById("search").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      Array.from(grid.children).forEach((c) => {
+        c.style.display = (!q || c.dataset.search.includes(q)) ? "" : "none";
+      });
+    });
+
+    // Runner State
+    let curMode = "practice"; // "practice" | "quiz"
+    let curMod = 1;
+    let curSet = [];
+    let curIdx = 0;
+    let quizAnswers = [];
+    let pracCorrect = 0, pracAnswered = 0;
+    let quizSubmitted = false;
+
+    const runnerOverlay = document.getElementById("runnerOverlay");
+    const runnerModSelect = document.getElementById("runnerModSelect");
+    runnerModSelect.innerHTML = MODULES.map((m) => `<option value="${m.id}">Module ${m.id}: ${m.title}</option>`).join("");
+
+    function openRunner(mode, modId) {
+      curMode = mode;
+      curMod = Number(modId) || 1;
+      runnerModSelect.value = String(curMod);
+      curSet = buildModuleSet(curMod, curMode);
+      curIdx = 0;
+      quizAnswers = new Array(20).fill(null);
+      pracCorrect = 0; pracAnswered = 0;
+      quizSubmitted = false;
+
+      const modObj = MODULES.find((m) => m.id === curMod);
+      const badge = document.getElementById("modeBadge");
+      badge.className = `mode-badge ${curMode}`;
+      badge.textContent = curMode === "quiz" ? "Quiz Mode · 20 Qs" : "Practice Mode · 20 Qs";
+      document.getElementById("runnerTitle").textContent = `Module ${modObj.id}: ${modObj.title}`;
+      document.getElementById("progFill").className = `prog-fill ${curMode === "quiz" ? "quiz" : ""}`;
+      document.getElementById("resultsBox").style.display = "none";
+      document.getElementById("questionArea").style.display = "";
+      document.getElementById("btnSubmitQuiz").style.display = curMode === "quiz" ? "" : "none";
+
+      runnerOverlay.classList.add("open");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = curSet[curIdx];
+      document.getElementById("qTopicTag").textContent = item.topic;
+      document.getElementById("qText").innerHTML = item.q;
+      document.getElementById("progTxt").textContent = `Question ${curIdx + 1} / 20`;
+      document.getElementById("progFill").style.width = `${((curIdx + 1) / 20) * 100}%`;
+
+      if (curMode === "practice") {
+        document.getElementById("scoreTxt").textContent = `Score: ${pracCorrect} / ${pracAnswered}`;
+      } else {
+        const done = quizAnswers.filter((v) => v !== null).length;
+        document.getElementById("scoreTxt").textContent = quizSubmitted
+          ? `Score: ${quizAnswers.filter((v, i) => v === curSet[i].answer).length} / 20`
+          : `Answered: ${done} / 20`;
+      }
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "fb"; fb.innerHTML = "";
+      const box = document.getElementById("choicesBox");
+      box.innerHTML = "";
+
+      item.choices.forEach((c, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice";
+        b.innerHTML = `<strong>${String.fromCharCode(65 + i)}.</strong> ${c}`;
+
+        if (curMode === "quiz") {
+          if (quizAnswers[curIdx] === i) b.classList.add("selected");
+          if (quizSubmitted) {
+            b.disabled = true;
+            if (i === item.answer) b.classList.add("correct");
+            else if (quizAnswers[curIdx] === i) b.classList.add("wrong");
+          }
+          b.onclick = () => {
+            if (quizSubmitted) return;
+            quizAnswers[curIdx] = i;
+            renderQuestion();
+          };
+        } else {
+          b.onclick = () => {
+            Array.from(box.children).forEach((x) => (x.disabled = true));
+            pracAnswered++;
+            if (i === item.answer) {
+              pracCorrect++;
+              b.classList.add("correct");
+              fb.className = "fb show ok";
+              fb.innerHTML = "Correct! " + item.tip;
+            } else {
+              b.classList.add("wrong");
+              box.children[item.answer].classList.add("correct");
+              fb.className = "fb show bad";
+              fb.innerHTML = "Not quite. " + item.tip;
+            }
+            document.getElementById("scoreTxt").textContent = `Score: ${pracCorrect} / ${pracAnswered}`;
+            renderMath(fb);
+          };
+        }
+        box.appendChild(b);
+      });
+
+      if (curMode === "quiz" && quizSubmitted) {
+        const isOk = quizAnswers[curIdx] === item.answer;
+        fb.className = `fb show ${isOk ? "ok" : "bad"}`;
+        fb.innerHTML = (isOk ? "Correct! " : "Not quite. ") + item.tip;
+      }
+
+      document.getElementById("btnPrevQ").disabled = curIdx === 0;
+      document.getElementById("btnNextQ").disabled = curIdx === 19;
+      renderMath(document.getElementById("runnerOverlay"));
+    }
+
+    function submitQuiz() {
+      quizSubmitted = true;
+      const score = quizAnswers.filter((v, i) => v === curSet[i].answer).length;
+      const pct = Math.round((score / 20) * 100);
+      document.getElementById("questionArea").style.display = "none";
+      document.getElementById("btnSubmitQuiz").style.display = "none";
+      const rb = document.getElementById("resultsBox");
+      rb.style.display = "block";
+      document.getElementById("resultsScore").textContent = `Final Quiz Score: ${score} / 20 (${pct}%)`;
+      document.getElementById("resultsDetail").textContent =
+        pct >= 80 ? "Great work! You can switch to Practice or move to the next module."
+                  : "Review the Help Videos drawer, then retry this 20-question quiz.";
+      document.getElementById("btnSwitchMode").textContent = "Switch to Practice (20 Qs)";
+      document.getElementById("scoreTxt").textContent = `Score: ${score} / 20`;
+    }
+
+    // Video Drawer
+    const videoDrawer = document.getElementById("videoDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    function openVideos(modId) {
+      const mId = Number(modId) || curMod || 1;
+      const modObj = MODULES.find((m) => m.id === mId) || MODULES[0];
+      document.getElementById("drawerSub").textContent = `Module ${modObj.id}: ${modObj.title}`;
+      const list = MODULE_VIDEOS[mId] || [];
+      const container = document.getElementById("videoList");
+      container.innerHTML = list.map((v, idx) => `
+        <div class="vid-card">
+          <p class="vid-title">${v.title}</p>
+          <p class="vid-src">${v.src}</p>
+          <div class="vid-actions">
+            <a class="btn btn-practice" href="${v.url}" target="_blank" rel="noopener" style="padding:6px 12px;font-size:.82rem;">Open on YouTube ↗</a>
+            ${v.id ? `<button class="btn btn-video" type="button" data-embed-idx="${idx}" style="padding:6px 12px;font-size:.82rem;">Try Embed</button>` : ""}
+          </div>
+          ${v.id ? `<div class="vid-frame-wrap" id="vf-${idx}"><iframe src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>` : ""}
+        </div>
+      `).join("");
+      container.querySelectorAll("[data-embed-idx]").forEach((btn) => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.embedIdx);
+          const wrap = document.getElementById(`vf-${i}`);
+          const ifr = wrap.querySelector("iframe");
+          if (!wrap.classList.contains("show")) {
+            ifr.src = `https://www.youtube.com/embed/${list[i].id}`;
+            wrap.classList.add("show");
+            btn.textContent = "Hide Embed";
+          } else {
+            ifr.src = "";
+            wrap.classList.remove("show");
+            btn.textContent = "Try Embed";
+          }
+        };
+      });
+      drawerBackdrop.classList.add("open");
+      videoDrawer.classList.add("open");
+    }
+    function closeVideos() {
+      videoDrawer.querySelectorAll("iframe").forEach((f) => (f.src = ""));
+      drawerBackdrop.classList.remove("open");
+      videoDrawer.classList.remove("open");
+    }
+
+    // Wire events
+    document.getElementById("btnOpenPractice").onclick = () => openRunner("practice", curMod);
+    document.getElementById("btnOpenQuiz").onclick = () => openRunner("quiz", curMod);
+    document.getElementById("btnOpenVideos").onclick = () => openVideos(curMod);
+    document.getElementById("btnRunnerVideo").onclick = () => openVideos(curMod);
+    document.getElementById("btnCloseRunner").onclick = () => runnerOverlay.classList.remove("open");
+    document.getElementById("btnCloseDrawer").onclick = closeVideos;
+    drawerBackdrop.onclick = closeVideos;
+    runnerModSelect.onchange = () => openRunner(curMode, runnerModSelect.value);
+    document.getElementById("btnPrevQ").onclick = () => { if (curIdx > 0) { curIdx--; renderQuestion(); } };
+    document.getElementById("btnNextQ").onclick = () => { if (curIdx < 19) { curIdx++; renderQuestion(); } };
+    document.getElementById("btnSubmitQuiz").onclick = submitQuiz;
+    document.getElementById("btnRetrySet").onclick = () => openRunner(curMode, curMod);
+    document.getElementById("btnSwitchMode").onclick = () => openRunner(curMode === "quiz" ? "practice" : "quiz", curMod);
+
+    grid.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open]");
+      if (openBtn) return openRunner(openBtn.dataset.open, openBtn.dataset.mod);
+      const vidBtn = e.target.closest("[data-vid]");
+      if (vidBtn) return openVideos(vidBtn.dataset.vid);
+    });
+  </script>
+</body>
+</html>

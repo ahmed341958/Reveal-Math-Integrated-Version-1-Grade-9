@@ -1,0 +1,548 @@
+[
+  {
+    "module": 1,
+    "topic": "Mod. 1 \u00b7 Expressions",
+    "q": "Evaluate: $3 + 4 \\times (6 - 2)^2$",
+    "choices": [
+      "$67$",
+      "$112$",
+      "$19$",
+      "$35$"
+    ],
+    "answer": 0,
+    "tip": "Parentheses: $6-2=4$. Exponent: $4^2=16$. Multiply: $4 \\times 16=64$. Add: $3+64=67$."
+  },
+  {
+    "module": 1,
+    "topic": "Mod. 1 \u00b7 Expressions",
+    "q": "Simplify using the Distributive Property: $5(2x - 3) + 4x$",
+    "choices": [
+      "$14x - 15$",
+      "$14x - 3$",
+      "$10x - 11$",
+      "$6x - 15$"
+    ],
+    "answer": 0,
+    "tip": "Distribute $5$: $10x - 15 + 4x = 14x - 15$."
+  },
+  {
+    "module": 1,
+    "topic": "Mod. 1 \u00b7 Expressions",
+    "q": "Evaluate $|-7| - |3 - 8|$",
+    "choices": [
+      "$2$",
+      "$12$",
+      "$-2$",
+      "$-12$"
+    ],
+    "answer": 0,
+    "tip": "$|-7| = 7$ and $|3 - 8| = |-5| = 5$, so $7 - 5 = 2$."
+  },
+  {
+    "module": 2,
+    "topic": "Mod. 2 \u00b7 Equations",
+    "q": "Solve for $x$: $4x - 7 = 2x + 11$",
+    "choices": [
+      "$x = 2$",
+      "$x = 9$",
+      "$x = 6$",
+      "$x = -9$"
+    ],
+    "answer": 1,
+    "tip": "Subtract $2x$ and add $7$: $2x = 18 \\Rightarrow x = 9$."
+  },
+  {
+    "module": 2,
+    "topic": "Mod. 2 \u00b7 Equations",
+    "q": "Solve: $|x - 3| = 7$",
+    "choices": [
+      "$x = 10$ only",
+      "$x = 10$ or $x = -4$",
+      "$x = 4$ or $x = -10$",
+      "$x = -4$ only"
+    ],
+    "answer": 1,
+    "tip": "Either $x - 3 = 7$ ($x = 10$) or $x - 3 = -7$ ($x = -4$)."
+  },
+  {
+    "module": 2,
+    "topic": "Mod. 2 \u00b7 Equations",
+    "q": "Solve the proportion: $\\frac{x}{6} = \\frac{15}{9}$",
+    "choices": [
+      "$x = 10$",
+      "$x = 9$",
+      "$x = 12$",
+      "$x = 8$"
+    ],
+    "answer": 0,
+    "tip": "Cross-multiply: $9x = 90 \\Rightarrow x = 10$."
+  },
+  {
+    "module": 3,
+    "topic": "Mod. 3 \u00b7 Functions",
+    "q": "If $f(x) = -2x + 9$, what is $f(4)$?",
+    "choices": [
+      "$1$",
+      "$17$",
+      "$-1$",
+      "$5$"
+    ],
+    "answer": 0,
+    "tip": "$f(4) = -2(4) + 9 = -8 + 9 = 1$."
+  },
+  {
+    "module": 3,
+    "topic": "Mod. 3 \u00b7 Functions",
+    "q": "Which test determines if a graph represents a function?",
+    "choices": [
+      "Horizontal Line Test",
+      "Vertical Line Test",
+      "Slope Test",
+      "Origin Test"
+    ],
+    "answer": 1,
+    "tip": "A graph is a function if no vertical line intersects it more than once."
+  },
+  {
+    "module": 3,
+    "topic": "Mod. 3 \u00b7 Functions",
+    "q": "Find the $x$-intercept of $3x - 2y = 12$.",
+    "choices": [
+      "$(4, 0)$",
+      "$(0, -6)$",
+      "$(-4, 0)$",
+      "$(0, 6)$"
+    ],
+    "answer": 0,
+    "tip": "Set $y = 0$: $3x = 12 \\Rightarrow x = 4$, so $(4, 0)$."
+  },
+  {
+    "module": 4,
+    "topic": "Mod. 4 \u00b7 Linear Functions",
+    "q": "Find the slope between $(2, 5)$ and $(6, 17)$.",
+    "choices": [
+      "$3$",
+      "$4$",
+      "$2$",
+      "$-3$"
+    ],
+    "answer": 0,
+    "tip": "$m = \\frac{17 - 5}{6 - 2} = \\frac{12}{4} = 3$."
+  },
+  {
+    "module": 4,
+    "topic": "Mod. 4 \u00b7 Linear Functions",
+    "q": "What is the 5th term of the arithmetic sequence $4, 9, 14, \\dots$?",
+    "choices": [
+      "$19$",
+      "$24$",
+      "$29$",
+      "$25$"
+    ],
+    "answer": 1,
+    "tip": "Common difference $d = 5$: $a_5 = 4 + (5-1)(5) = 24$."
+  },
+  {
+    "module": 4,
+    "topic": "Mod. 4 \u00b7 Linear Functions",
+    "q": "What is the vertex of $g(x) = |x - 3| + 2$?",
+    "choices": [
+      "$(-3, 2)$",
+      "$(3, 2)$",
+      "$(3, -2)$",
+      "$(-3, -2)$"
+    ],
+    "answer": 1,
+    "tip": "In $y = |x - h| + k$, the vertex is $(h, k) = (3, 2)$."
+  },
+  {
+    "module": 5,
+    "topic": "Mod. 5 \u00b7 Creating Linear Eq.",
+    "q": "Write the slope-intercept equation of a line with $m = -2$ through $(0, 5)$.",
+    "choices": [
+      "$y = 5x - 2$",
+      "$y = -2x + 5$",
+      "$y = 2x + 5$",
+      "$y = -2x - 5$"
+    ],
+    "answer": 1,
+    "tip": "Use $y = mx + b$ with $m = -2$ and $b = 5$."
+  },
+  {
+    "module": 5,
+    "topic": "Mod. 5 \u00b7 Creating Linear Eq.",
+    "q": "What is the inverse of $f(x) = 3x - 6$?",
+    "choices": [
+      "$f^{-1}(x) = \\frac{x + 6}{3}$",
+      "$f^{-1}(x) = \\frac{x - 6}{3}$",
+      "$f^{-1}(x) = 3x + 6$",
+      "$f^{-1}(x) = \\frac{x}{3} - 6$"
+    ],
+    "answer": 0,
+    "tip": "Swap $x$ and $y$: $x = 3y - 6 \\Rightarrow y = \\frac{x + 6}{3}$."
+  },
+  {
+    "module": 5,
+    "topic": "Mod. 5 \u00b7 Creating Linear Eq.",
+    "q": "A correlation coefficient of $r = -0.94$ indicates:",
+    "choices": [
+      "Weak positive correlation",
+      "No correlation",
+      "Strong negative correlation",
+      "Causation"
+    ],
+    "answer": 2,
+    "tip": "Values close to $-1$ indicate a strong negative linear correlation."
+  },
+  {
+    "module": 6,
+    "topic": "Mod. 6 \u00b7 Inequalities",
+    "q": "Solve for $x$: $-4x + 5 \\le 21$",
+    "choices": [
+      "$x \\le -4$",
+      "$x \\ge -4$",
+      "$x \\ge 4$",
+      "$x \\le 4$"
+    ],
+    "answer": 1,
+    "tip": "Subtract 5: $-4x \\le 16$. Divide by $-4$ and flip the sign: $x \\ge -4$."
+  },
+  {
+    "module": 6,
+    "topic": "Mod. 6 \u00b7 Inequalities",
+    "q": "Which integer is a solution to $-3 < x \\le 2$?",
+    "choices": [
+      "$-3$",
+      "$3$",
+      "$0$",
+      "$-4$"
+    ],
+    "answer": 2,
+    "tip": "$0$ is strictly greater than $-3$ and less than or equal to $2$."
+  },
+  {
+    "module": 6,
+    "topic": "Mod. 6 \u00b7 Inequalities",
+    "q": "Solve: $|x| < 5$",
+    "choices": [
+      "$x < -5$ or $x > 5$",
+      "$-5 < x < 5$",
+      "$x < 5$ only",
+      "$x > -5$ only"
+    ],
+    "answer": 1,
+    "tip": "Distance from $0$ less than $5$ means $-5 < x < 5$."
+  },
+  {
+    "module": 7,
+    "topic": "Mod. 7 \u00b7 Systems",
+    "q": "Solve the system: $x + y = 12$ and $x - y = 4$",
+    "choices": [
+      "$(8, 4)$",
+      "$(6, 6)$",
+      "$(10, 2)$",
+      "$(4, 8)$"
+    ],
+    "answer": 0,
+    "tip": "Add equations: $2x = 16 \\Rightarrow x = 8$, then $y = 4$."
+  },
+  {
+    "module": 7,
+    "topic": "Mod. 7 \u00b7 Systems",
+    "q": "Solve by substitution: $y = 2x$ and $x + y = 9$",
+    "choices": [
+      "$(3, 6)$",
+      "$(6, 3)$",
+      "$(2, 4)$",
+      "$(4, 5)$"
+    ],
+    "answer": 0,
+    "tip": "$x + 2x = 9 \\Rightarrow 3x = 9 \\Rightarrow x = 3, y = 6$."
+  },
+  {
+    "module": 7,
+    "topic": "Mod. 7 \u00b7 Systems",
+    "q": "How many solutions do two parallel, distinct lines have?",
+    "choices": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "Infinitely many"
+    ],
+    "answer": 0,
+    "tip": "Parallel distinct lines never intersect, so there is no solution."
+  },
+  {
+    "module": 8,
+    "topic": "Mod. 8 \u00b7 Exponential",
+    "q": "Does $y = 500(0.85)^x$ represent growth or decay?",
+    "choices": [
+      "Exponential growth",
+      "Exponential decay",
+      "Linear",
+      "Quadratic"
+    ],
+    "answer": 1,
+    "tip": "Since the base $0 < 0.85 < 1$, it represents exponential decay."
+  },
+  {
+    "module": 8,
+    "topic": "Mod. 8 \u00b7 Exponential",
+    "q": "What is the common ratio of the geometric sequence $3, 6, 12, 24, \\dots$?",
+    "choices": [
+      "$2$",
+      "$3$",
+      "$6$",
+      "$12$"
+    ],
+    "answer": 0,
+    "tip": "$r = \\frac{6}{3} = 2$."
+  },
+  {
+    "module": 8,
+    "topic": "Mod. 8 \u00b7 Exponential",
+    "q": "Evaluate $f(x) = 2 \\cdot 3^x$ when $x = 2$.",
+    "choices": [
+      "$12$",
+      "$18$",
+      "$36$",
+      "$11$"
+    ],
+    "answer": 1,
+    "tip": "$f(2) = 2 \\cdot 3^2 = 2 \\cdot 9 = 18$."
+  },
+  {
+    "module": 9,
+    "topic": "Mod. 9 \u00b7 Statistics",
+    "q": "Find the median of: $4, 10, 2, 8, 6$",
+    "choices": [
+      "$4$",
+      "$6$",
+      "$8$",
+      "$10$"
+    ],
+    "answer": 1,
+    "tip": "Order the data: $2, 4, 6, 8, 10$. The middle value is $6$."
+  },
+  {
+    "module": 9,
+    "topic": "Mod. 9 \u00b7 Statistics",
+    "q": "Find the range of: $12, 5, 19, 8, 15$",
+    "choices": [
+      "$7$",
+      "$14$",
+      "$11$",
+      "$19$"
+    ],
+    "answer": 1,
+    "tip": "Range $= \\text{Max} - \\text{Min} = 19 - 5 = 14$."
+  },
+  {
+    "module": 9,
+    "topic": "Mod. 9 \u00b7 Statistics",
+    "q": "In a normal distribution, about what % of data lies within 1 standard deviation of the mean?",
+    "choices": [
+      "$50\\%$",
+      "$68\\%$",
+      "$95\\%$",
+      "$99.7\\%$"
+    ],
+    "answer": 1,
+    "tip": "Empirical Rule (68\u201395\u201399.7): about $68\\%$ within $\\pm 1\\sigma$."
+  },
+  {
+    "module": 10,
+    "topic": "Mod. 10 \u00b7 Tools of Geometry",
+    "q": "Find the midpoint of $(2, 6)$ and $(8, 10)$.",
+    "choices": [
+      "$(5, 8)$",
+      "$(6, 4)$",
+      "$(10, 16)$",
+      "$(4, 8)$"
+    ],
+    "answer": 0,
+    "tip": "$M = \\left(\\frac{2+8}{2}, \\frac{6+10}{2}\\right) = (5, 8)$."
+  },
+  {
+    "module": 10,
+    "topic": "Mod. 10 \u00b7 Tools of Geometry",
+    "q": "Find the distance between $(0, 0)$ and $(3, 4)$.",
+    "choices": [
+      "$5$",
+      "$7$",
+      "$12$",
+      "$25$"
+    ],
+    "answer": 0,
+    "tip": "$d = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$."
+  },
+  {
+    "module": 10,
+    "topic": "Mod. 10 \u00b7 Tools of Geometry",
+    "q": "If $B$ is between $A$ and $C$, $AB = 7$, and $AC = 19$, find $BC$.",
+    "choices": [
+      "$12$",
+      "$26$",
+      "$11$",
+      "$13$"
+    ],
+    "answer": 0,
+    "tip": "Segment Addition Postulate: $BC = AC - AB = 19 - 7 = 12$."
+  },
+  {
+    "module": 11,
+    "topic": "Mod. 11 \u00b7 Angles & Figures",
+    "q": "Two angles are supplementary. If one is $65^\\circ$, what is the other?",
+    "choices": [
+      "$25^\\circ$",
+      "$115^\\circ$",
+      "$125^\\circ$",
+      "$90^\\circ$"
+    ],
+    "answer": 1,
+    "tip": "Supplementary angles sum to $180^\\circ$: $180^\\circ - 65^\\circ = 115^\\circ$."
+  },
+  {
+    "module": 11,
+    "topic": "Mod. 11 \u00b7 Angles & Figures",
+    "q": "Two angles are complementary. If one is $38^\\circ$, what is the other?",
+    "choices": [
+      "$52^\\circ$",
+      "$142^\\circ$",
+      "$62^\\circ$",
+      "$48^\\circ$"
+    ],
+    "answer": 0,
+    "tip": "Complementary angles sum to $90^\\circ$: $90^\\circ - 38^\\circ = 52^\\circ$."
+  },
+  {
+    "module": 11,
+    "topic": "Mod. 11 \u00b7 Angles & Figures",
+    "q": "How many significant figures are in $0.00450$?",
+    "choices": [
+      "$2$",
+      "$3$",
+      "$5$",
+      "$6$"
+    ],
+    "answer": 1,
+    "tip": "Leading zeros do not count; $4, 5, 0$ gives $3$ significant figures."
+  },
+  {
+    "module": 12,
+    "topic": "Mod. 12 \u00b7 Logic & Lines",
+    "q": "What is the converse of \"If $p$, then $q$\"?",
+    "choices": [
+      "If $q$, then $p$",
+      "If not $p$, then not $q$",
+      "If not $q$, then not $p$",
+      "$p$ and $q$"
+    ],
+    "answer": 0,
+    "tip": "The converse swaps the hypothesis and conclusion."
+  },
+  {
+    "module": 12,
+    "topic": "Mod. 12 \u00b7 Logic & Lines",
+    "q": "If two parallel lines are cut by a transversal, alternate interior angles are:",
+    "choices": [
+      "Complementary",
+      "Supplementary",
+      "Congruent",
+      "Unequal"
+    ],
+    "answer": 2,
+    "tip": "Alternate interior angles formed by parallel lines are congruent."
+  },
+  {
+    "module": 12,
+    "topic": "Mod. 12 \u00b7 Logic & Lines",
+    "q": "Which slope is perpendicular to $m = \\frac{2}{5}$?",
+    "choices": [
+      "$\\frac{2}{5}$",
+      "$-\\frac{2}{5}$",
+      "$-\\frac{5}{2}$",
+      "$\\frac{5}{2}$"
+    ],
+    "answer": 2,
+    "tip": "Perpendicular slopes are negative reciprocals: $-\\frac{5}{2}$."
+  },
+  {
+    "module": 13,
+    "topic": "Mod. 13 \u00b7 Transformations",
+    "q": "Reflect $(3, -4)$ across the $x$-axis.",
+    "choices": [
+      "$(3, 4)$",
+      "$(-3, -4)$",
+      "$(-3, 4)$",
+      "$(-4, 3)$"
+    ],
+    "answer": 0,
+    "tip": "Reflecting across the $x$-axis keeps $x$ and negates $y$: $(x, -y) = (3, 4)$."
+  },
+  {
+    "module": 13,
+    "topic": "Mod. 13 \u00b7 Transformations",
+    "q": "Translate $(2, 5)$ using $(x, y) \\to (x - 4, y + 1)$.",
+    "choices": [
+      "$(-2, 6)$",
+      "$(6, 4)$",
+      "$(-2, 4)$",
+      "$(6, 6)$"
+    ],
+    "answer": 0,
+    "tip": "$2 - 4 = -2$ and $5 + 1 = 6$, giving $(-2, 6)$."
+  },
+  {
+    "module": 13,
+    "topic": "Mod. 13 \u00b7 Transformations",
+    "q": "Rotate $(4, 1)$ by $90^\\circ$ counterclockwise about the origin.",
+    "choices": [
+      "$(-1, 4)$",
+      "$(1, -4)$",
+      "$(-4, -1)$",
+      "$(4, -1)$"
+    ],
+    "answer": 0,
+    "tip": "A $90^\\circ$ CCW rotation maps $(x, y) \\to (-y, x) = (-1, 4)$."
+  },
+  {
+    "module": 14,
+    "topic": "Mod. 14 \u00b7 Triangles",
+    "q": "Two angles of a triangle are $48^\\circ$ and $72^\\circ$. Find the third angle.",
+    "choices": [
+      "$60^\\circ$",
+      "$50^\\circ$",
+      "$70^\\circ$",
+      "$120^\\circ$"
+    ],
+    "answer": 0,
+    "tip": "Triangle Angle Sum: $180^\\circ - (48^\\circ + 72^\\circ) = 60^\\circ$."
+  },
+  {
+    "module": 14,
+    "topic": "Mod. 14 \u00b7 Triangles",
+    "q": "Which of the following is NOT a valid triangle congruence theorem?",
+    "choices": [
+      "SSS",
+      "SAS",
+      "AAA",
+      "ASA"
+    ],
+    "answer": 2,
+    "tip": "AAA proves similarity, not congruence."
+  },
+  {
+    "module": 14,
+    "topic": "Mod. 14 \u00b7 Triangles",
+    "q": "What is the measure of each interior angle in an equilateral triangle?",
+    "choices": [
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "$90^\\circ$",
+      "$120^\\circ$"
+    ],
+    "answer": 1,
+    "tip": "$180^\\circ \\div 3 = 60^\\circ$."
+  }
+]
